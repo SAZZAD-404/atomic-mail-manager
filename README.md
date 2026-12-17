@@ -6,7 +6,6 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-6b7280?style=flat-square)](#download)
 [![Electron](https://img.shields.io/badge/Electron-33-47848f?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
-[![Website](https://img.shields.io/badge/website-sazzad--404.github.io%2Fatomic--mail--manager-7c8cff?style=flat-square&logo=githubpages&logoColor=white)](https://sazzad-404.github.io/atomic-mail-manager/)
 [![GitHub stars](https://img.shields.io/github/stars/SAZZAD-404/atomic-mail-manager?style=flat-square)](https://github.com/SAZZAD-404/atomic-mail-manager/stargazers)
 
 Atomic Mail Manager is a free, open-source Electron desktop email manager that
