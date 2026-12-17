@@ -20,6 +20,14 @@ Installers for every supported platform are attached to the
 See [PACKAGING.md](PACKAGING.md) for installation steps, build commands and
 signing notes.
 
+## Screenshots
+
+![Atomic Mail Manager — Settings, App Lock and credential protection](docs/screenshots/settings-security.png)
+
+![Edit account — private notes and password](docs/screenshots/edit-account.png)
+
+![App Lock screen](docs/screenshots/lock-screen.png)
+
 ## Features
 
 - **Multi-account inboxes** — each account runs in its own persistent session
