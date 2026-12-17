@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Atomic Mail Manager</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-logo" viewBox="0 0 926 919" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M49.4943 449.587C46.258 680.76 234.196 869.202 466.442 869.202C565.472 869.202 656.44 834.934 727.991 777.725" stroke-width="97.9818" stroke-miterlimit="10" stroke="url(#amm-logo-fade)"></path>
+            <path d="M456.032 0.0468943C714.534 -3.63786 925.279 210.3 925.279 474.824V478.628L925.277 478.838C923.628 681.651 684.329 780.967 545.046 638.02L462.608 553.414L307.474 712.629L238.255 641.589L376.215 499.999L195.886 423.321L233.355 330.506L413.605 407.15V206.808H511.496V407.176L691.806 330.506L729.275 423.321L548.985 499.982L614.266 566.98C692.572 647.346 826.32 591.114 827.388 478.189V474.838C827.388 266.283 661.243 97.5974 457.391 100.503C261.062 103.301 100.608 267.976 97.8815 469.47L0 468.075C3.462 212.187 206.703 3.59996 456.032 0.0468943Z" fill="#0DF189"></path>
+            <defs>
+              <linearGradient id="amm-logo-fade" x1="67.0461" y1="798.555" x2="683.065" y2="783.862" gradientUnits="userSpaceOnUse">
+                <stop offset="0.0373274" stop-color="#0DF189"></stop>
+                <stop offset="1" stop-color="#0DF189" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Atomic Mail <span class="brand-name-accent">Manager</span></div>
+          <div class="brand-sub">Multi-account inbox</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-stats" role="group" aria-label="Workspace summary">
+      <div class="brand-stat">
+        <span class="brand-stat-value">
+          <svg class="brand-stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span id="stat-accounts">15</span>
+        </span>
+        <span class="brand-stat-label">Accounts</span>
+      </div>
+      <div class="brand-stat">
+        <span class="brand-stat-value brand-stat-live"><span class="dot online" aria-hidden="true"></span>Ready</span>
+        <span class="brand-stat-label">Auto-login</span>
+      </div>
+    </div>
+
+    <div id="search-box">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="search" type="text" placeholder="Search account or alias…" aria-label="Search account or alias" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div id="accounts-label">
+      <span class="section-title">Accounts</span>
+      <span class="section-line" aria-hidden="true"></span>
+      <span id="accounts-count">15</span>
+    </div>
+
+    <div id="account-list"></div>
+
+    <div class="sidebar-footer">
+      <button id="open-settings" class="guide-nav settings-nav" type="button" aria-controls="settings-page">
+        <span class="guide-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+          </svg>
+        </span>
+        <span class="guide-label">Settings</span>
+      </button>
+      <button id="open-guide" class="guide-nav" type="button" aria-controls="guide-page">
+        <span class="guide-icon" aria-hidden="true">📖</span>
+        <span class="guide-label">User Guide</span>
+      </button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="toolbar">
+      <div class="toolbar-center">
+        <div class="nav-group" role="group" aria-label="Navigation">
+          <button id="back" type="button" aria-label="Back" title="Back">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m11 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button id="forward" type="button" aria-label="Forward" title="Forward">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </button>
+          <button id="reload" type="button" aria-label="Reload" title="Reload">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <path d="M21 3v6h-6"></path>
+            </svg>
+          </button>
+        </div>
+        <span class="toolbar-sep" aria-hidden="true"></span>
+        <div id="current-email">Select an account</div>
+      </div>
+    </div>
+
+    <div id="content">
+      <div id="views">
+        <div id="empty-state">
+          <div class="empty-mark" aria-hidden="true">
+            <svg class="empty-logo" viewBox="0 0 926 919" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M49.4943 449.587C46.258 680.76 234.196 869.202 466.442 869.202C565.472 869.202 656.44 834.934 727.991 777.725" stroke-width="97.9818" stroke-miterlimit="10" stroke="url(#amm-logo-fade-empty)"></path>
+              <path d="M456.032 0.0468943C714.534 -3.63786 925.279 210.3 925.279 474.824V478.628L925.277 478.838C923.628 681.651 684.329 780.967 545.046 638.02L462.608 553.414L307.474 712.629L238.255 641.589L376.215 499.999L195.886 423.321L233.355 330.506L413.605 407.15V206.808H511.496V407.176L691.806 330.506L729.275 423.321L548.985 499.982L614.266 566.98C692.572 647.346 826.32 591.114 827.388 478.189V474.838C827.388 266.283 661.243 97.5974 457.391 100.503C261.062 103.301 100.608 267.976 97.8815 469.47L0 468.075C3.462 212.187 206.703 3.59996 456.032 0.0468943Z" fill="#0DF189"></path>
+              <defs>
+                <linearGradient id="amm-logo-fade-empty" x1="67.0461" y1="798.555" x2="683.065" y2="783.862" gradientUnits="userSpaceOnUse">
+                  <stop offset="0.0373274" stop-color="#0DF189"></stop>
+                  <stop offset="1" stop-color="#0DF189" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1>Atomic Mail Manager</h1>
+          <p>Select an account on the left. Each account keeps its own login session — switch between them without logging out.</p>
+        </div>
+        <div id="view-loader" class="view-loader" aria-hidden="true">
+          <div class="view-loader-card">
+            <span class="view-loader-logo">
+              <svg viewBox="0 0 926 919" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="163" y="150" width="600" height="600" rx="140" fill="#0B1F16"/>
+                <path d="M463 300 L340 520 L463 520 L463 610 L586 400 L463 400 Z" fill="#0DF189"/>
+              </svg>
+            </span>
+            <div class="view-loader-lines">
+              <span class="view-loader-line"></span>
+              <span class="view-loader-line short"></span>
+              <span class="view-loader-line tiny"></span>
+            </div>
+          </div>
+        </div>
+        <section id="guide-page" class="guide-page" hidden aria-label="User Guide">
+          <div class="guide-sheet">
+            <header class="guide-header">
+              <div class="guide-header-copy">
+                <span class="guide-kicker"><span class="guide-kicker-dot" aria-hidden="true"></span>AI Account Creator</span>
+                <h1 class="guide-title">User Guide</h1>
+                <p class="guide-lead">Create as many Atomic Mail accounts as you want with AI automation. The AI fills the signup form, skips the seed phrase, opens the inbox, creates 10 aliases and adds the account to the list — your only job is to solve the captcha.</p>
+                <div class="guide-facts" aria-label="At a glance">
+                  <span class="guide-fact"><svg class="guide-fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>4 steps</span>
+                  <span class="guide-fact"><svg class="guide-fact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>~10–30 min per account</span>
+                  <span class="guide-fact"><svg class="guide-fact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>Up to 10 aliases</span>
+                </div>
+              </div>
+              <div class="guide-visual" aria-hidden="true">
+                <div class="guide-file-card">
+                  <div class="guide-file-head">
+                    <span class="guide-file-glyph"><svg viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M9 13h6M9 17h4"/></svg></span>
+                    <span class="guide-file-name">SKILL.md</span>
+                  </div>
+                  <div class="guide-file-bars"><span></span><span></span><span></span><span></span></div>
+                  <div class="guide-file-foot"><span class="guide-file-pulse"></span>Muse AI skill</div>
+                </div>
+              </div>
+            </header>
+
+            <div id="guide-body" class="guide-body">
+              <section class="guide-section" id="muse-guide">
+                <div class="guide-cta">
+                  <div class="guide-cta-top">
+                    <span class="guide-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+                    <div class="guide-cta-copy">
+                      <span class="guide-eyebrow">Muse AI skill file</span>
+                      <h2>Create accounts with Muse AI</h2>
+                      <p class="guide-text">Download this skill file and give it to Muse AI. Muse follows the skill step by step and creates the Atomic Mail accounts for you — signup, password form, seed skip, inbox check, 10 aliases and the final report.</p>
+                    </div>
+                  </div>
+                  <div class="guide-skill-actions">
+                    <button id="download-skill" class="guide-copy-btn" type="button"><svg class="guide-btn-icon guide-btn-icon-download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg><svg class="guide-btn-icon guide-btn-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="guide-btn-label">Download SKILL.md</span></button>
+                    <span class="guide-skill-hint">Saves <code>SKILL.md</code> to your Downloads folder</span>
+                    <span id="skill-meta" class="guide-skill-meta"></span>
+                  </div>
+                </div>
+
+                <ol id="muse-steps" class="guide-steps">
+                  <li>
+                    <div class="guide-step-head">
+                      <span class="guide-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg></span>
+                      <strong>Download the skill file.</strong>
+                    </div>
+                    <p>Click <strong>Download SKILL.md</strong> above. The file is saved in your Downloads folder.</p>
+                  </li>
+                  <li>
+                    <div class="guide-step-head">
+                      <span class="guide-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></span>
+                      <strong>Give the file to Muse AI.</strong>
+                    </div>
+                    <p>Open Muse AI and upload the downloaded <code>SKILL.md</code> file to the chat. This gives Muse all the Atomic Mail rules and the complete workflow.</p>
+                  </li>
+                  <li>
+                    <div class="guide-step-head">
+                      <span class="guide-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/></svg></span>
+                      <strong>Tell Muse what to create.</strong>
+                    </div>
+                    <p>Send one message with your details: how many accounts, the username pattern (or say "all details random"), the name on the accounts, whether you want 10 aliases, and your captcha choice. Example: <code>Create 1 Atomic Mail account — all details random, with 10 aliases.</code></p>
+                  </li>
+                  <li>
+                    <div class="guide-step-head">
+                      <span class="guide-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                      <strong>Save the result.</strong>
+                    </div>
+                    <p>Keep the exact email and aliases from Muse's report. The password stays only in Secure Vault and the seed phrase is never shared. Test with 1 account first — a full run can take about 10–30 minutes, and 10 aliases add more time.</p>
+                  </li>
+                </ol>
+
+                <div class="guide-footnote">
+                  <span class="guide-footnote-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                  <p><strong>Private by design.</strong> Passwords stay in Secure Vault and seed phrases are never shared.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="settings-page" class="add-page settings-page" hidden aria-label="Settings">
+          <div class="add-sheet">
+            <header class="add-header">
+              <div class="add-header-copy">
+                <span class="add-kicker"><span class="add-kicker-dot" aria-hidden="true"></span>Workspace</span>
+                <h1 class="add-title">Settings</h1>
+                <p class="add-lead">Manage your accounts in one place — add and import new accounts, export your saved account list, and keep everything on this computer.</p>
+                <div class="add-facts" aria-label="At a glance">
+                  <span class="add-fact"><svg class="add-fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Add &amp; import</span>
+                  <span class="add-fact"><svg class="add-fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>Export backup</span>
+                  <span class="add-fact"><svg class="add-fact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Local only</span>
+                </div>
+              </div>
+              <div class="add-visual" aria-hidden="true">
+                <div class="add-preview-card">
+                  <div class="add-preview-head">
+                    <span class="add-preview-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+                    <div class="add-preview-lines"><span></span><span></span></div>
+                  </div>
+                  <div class="add-preview-rows"><span></span><span></span><span></span></div>
+                  <div class="add-preview-foot"><span class="add-preview-pulse"></span>Workspace ready</div>
+                </div>
+              </div>
+            </header>
+
+            <nav class="settings-tabs" role="tablist" aria-label="Settings sections">
+              <button id="settings-tab-add" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="settings-add-panel">
+                <svg class="settings-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"></path><circle cx="8.5" cy="7" r="4"></circle><path d="M19 8v6"></path><path d="M22 11h-6"></path></svg>
+                Add Account
+              </button>
+              <button id="settings-tab-export" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-export-panel" tabindex="-1">
+                <svg class="settings-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                Export Accounts
+              </button>
+              <button id="settings-tab-security" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-security-panel" tabindex="-1">
+                <svg class="settings-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.8 7.5 7 9 4.2-1.5 7-4.8 7-9V6l-7-3Z"></path><path d="m9.5 12 1.8 1.8 3.4-3.6"></path></svg>
+                Security
+              </button>
+            </nav>
+
+            <div id="settings-add-panel" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-add">
+            <div class="add-grid">
+              <section class="add-card" aria-labelledby="add-manual-title">
+                <div class="add-card-head">
+                  <span class="add-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="8.5" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span>
+                  <div>
+                    <span class="add-eyebrow">Manual</span>
+                    <h2 id="add-manual-title">Add one account</h2>
+                  </div>
+                </div>
+                <form id="add-account-form" novalidate>
+                  <label class="add-field">
+                    <span class="add-label">Email</span>
+                    <input id="add-email" class="add-input" type="email" placeholder="name@atomicmail.io" autocomplete="off" spellcheck="false" required>
+                  </label>
+                  <label class="add-field">
+                    <span class="add-label">Password</span>
+                    <span class="add-password-wrap">
+                      <input id="add-password" class="add-input" type="password" placeholder="Account password" autocomplete="off" required>
+                      <button id="toggle-add-password" class="add-reveal" type="button" aria-label="Show password">Show</button>
+                    </span>
+                  </label>
+                  <p id="add-form-error" class="add-error" role="alert" hidden></p>
+                  <p id="add-form-success" class="add-success" role="status" hidden></p>
+                  <button id="add-account-submit" class="add-primary" type="submit">
+                    <svg class="add-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    <span class="add-btn-label">Add account</span>
+                  </button>
+                  <p class="add-hint">Saved only on this computer and used for auto-login.</p>
+                </form>
+              </section>
+
+              <section class="add-card" aria-labelledby="add-import-title">
+                <div class="add-card-head">
+                  <span class="add-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M20 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/></svg></span>
+                  <div>
+                    <span class="add-eyebrow">File import</span>
+                    <h2 id="add-import-title">Import from file</h2>
+                  </div>
+                </div>
+                <div id="import-drop" class="add-drop">
+                  <span class="add-drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M20 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/></svg></span>
+                  <p class="add-drop-title">Drop a file here</p>
+                  <p class="add-drop-sub">or choose a <code>.txt</code>, <code>.csv</code> or <code>.json</code> file</p>
+                  <button id="import-choose" class="add-secondary" type="button">Choose file</button>
+                  <input id="import-file" type="file" accept=".txt,.csv,.json,text/plain,text/csv,application/json" hidden>
+                </div>
+                <p class="add-format">One account per line — <code>email,password</code>, <code>email:password</code> or tab-separated. JSON: <code>[{"email":"…","password":"…"}]</code></p>
+                <p id="import-error" class="add-error" role="alert" hidden></p>
+                <div id="import-preview" class="add-import-preview" hidden>
+                  <div class="add-import-head">
+                    <span id="import-summary" class="add-import-summary"></span>
+                    <button id="import-clear" class="add-link" type="button">Clear</button>
+                  </div>
+                  <ul id="import-list" class="add-import-list"></ul>
+                  <button id="import-submit" class="add-primary" type="button">
+                    <svg class="add-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                    <span id="import-submit-label" class="add-btn-label">Import accounts</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <div class="add-footnote">
+              <span class="add-footnote-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+              <p><strong>Private and local.</strong> Account details stay in this app's data folder on this computer and are never uploaded.</p>
+            </div>
+            </div>
+
+            <div id="settings-export-panel" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-export" hidden>
+              <div class="export-layout">
+                <section class="add-card export-card" aria-labelledby="export-title">
+                  <div class="add-card-head">
+                    <span class="add-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M5 20h14"></path></svg></span>
+                    <div>
+                      <span class="add-eyebrow">Backup</span>
+                      <h2 id="export-title">Export accounts</h2>
+                    </div>
+                  </div>
+                  <p class="export-summary"><span class="dot online" aria-hidden="true"></span><span><strong id="export-count">0</strong> accounts ready to export from this computer.</span></p>
+
+                  <div class="export-field">
+                    <span class="add-label">File format</span>
+                    <div class="export-formats" role="group" aria-label="Export format">
+                      <button type="button" class="export-format active" data-format="json" aria-pressed="true">
+                        <span class="export-format-name">JSON</span>
+                        <span class="export-format-desc">Structured backup</span>
+                      </button>
+                      <button type="button" class="export-format" data-format="csv" aria-pressed="false">
+                        <span class="export-format-name">CSV</span>
+                        <span class="export-format-desc">Spreadsheet columns</span>
+                      </button>
+                      <button type="button" class="export-format" data-format="txt" aria-pressed="false">
+                        <span class="export-format-name">TXT</span>
+                        <span class="export-format-desc">One account per line</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <label class="export-check">
+                    <input id="export-include-passwords" type="checkbox" checked>
+                    <span class="export-check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+                    <span class="export-check-copy">
+                      <strong>Include passwords</strong>
+                      <small>Written in plain text — keep the exported file private.</small>
+                    </span>
+                  </label>
+
+                  <p id="export-error" class="add-error" role="alert" hidden></p>
+                  <p id="export-success" class="add-success" role="status" hidden></p>
+
+                  <div class="export-actions">
+                    <button id="export-submit" class="add-primary" type="button">
+                      <svg class="add-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>
+                      <span class="add-btn-label">Export to Downloads</span>
+                    </button>
+                    <span class="export-hint">Saves to your Downloads folder on this computer.</span>
+                  </div>
+                </section>
+
+                <aside class="add-card export-preview-card" aria-label="Export preview">
+                  <div class="export-preview-head">
+                    <span class="export-preview-kicker">Preview</span>
+                    <span id="export-preview-file" class="export-preview-file">accounts.json</span>
+                  </div>
+                  <pre id="export-preview" class="export-preview"></pre>
+                  <p class="export-preview-note">Both email and password are stored locally. Export files are never uploaded anywhere.</p>
+                </aside>
+              </div>
+            </div>
+
+            <div id="settings-security-panel" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-security" hidden>
+              <div class="security-layout">
+                <section class="add-card security-card" aria-labelledby="security-lock-title">
+                  <div class="add-card-head">
+                    <span class="add-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.2 2.8 7.5 7 9 4.2-1.5 7-4.8 7-9V6l-7-3Z"></path><path d="M9 12V9.5a3 3 0 0 1 6 0V12"></path><rect x="7.5" y="12" width="9" height="7" rx="1.8"></rect></svg></span>
+                    <div>
+                      <span class="add-eyebrow">Access</span>
+                      <h2 id="security-lock-title">App lock</h2>
+                    </div>
+                  </div>
+                  <p class="export-summary security-status">
+                    <span id="security-lock-dot" class="dot" aria-hidden="true"></span>
+                    <span id="security-lock-status">App lock is off</span>
+                  </p>
+
+                  <div id="security-current-wrap" class="add-field security-field" hidden>
+                    <span class="add-label">Current master password</span>
+                    <input id="security-current-password" class="add-input" type="password" placeholder="Enter current password" autocomplete="current-password">
+                  </div>
+
+                  <div class="security-grid">
+                    <label class="add-field security-field">
+                      <span class="add-label">New master password</span>
+                      <input id="security-new-password" class="add-input" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+                    </label>
+                    <label class="add-field security-field">
+                      <span class="add-label">Confirm password</span>
+                      <input id="security-confirm-password" class="add-input" type="password" placeholder="Repeat new password" autocomplete="new-password">
+                    </label>
+                  </div>
+
+                  <p id="security-error" class="add-error" role="alert" hidden></p>
+                  <p id="security-success" class="add-success" role="status" hidden></p>
+
+                  <div class="security-actions">
+                    <button id="security-set-password" class="add-primary" type="button">
+                      <svg class="add-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.8 7.5 7 9 4.2-1.5 7-4.8 7-9V6l-7-3Z"></path></svg>
+                      <span id="security-set-label" class="add-btn-label">Enable app lock</span>
+                    </button>
+                    <button id="security-lock-now" class="add-secondary" type="button" hidden>Lock now</button>
+                    <button id="security-remove-password" class="add-secondary danger-soft" type="button" hidden>Turn off lock</button>
+                  </div>
+
+                  <label class="add-field security-field security-autolock-field">
+                    <span class="add-label">Auto-lock after inactivity</span>
+                    <select id="security-autolock" class="add-input security-select">
+                      <option value="0">Off</option>
+                      <option value="5">After 5 minutes</option>
+                      <option value="15">After 15 minutes</option>
+                      <option value="30">After 30 minutes</option>
+                    </select>
+                  </label>
+                </section>
+
+                <aside class="add-card security-info-card" aria-label="Credential protection">
+                  <div class="export-preview-head">
+                    <span class="export-preview-kicker">Protection</span>
+                    <span id="security-enc-badge" class="export-preview-file">safeStorage</span>
+                  </div>
+                  <h2 class="security-info-title">Credential protection</h2>
+                  <p id="security-encryption-status" class="security-enc-text">Checking credential protection…</p>
+                  <ul class="security-points">
+                    <li>Account passwords are encrypted with your system keychain before being saved to disk.</li>
+                    <li>Your master password is never stored — only a salted scrypt hash.</li>
+                    <li>When the app is locked, accounts and export data stay hidden behind the lock screen.</li>
+                  </ul>
+                  <button id="security-open-export" class="add-secondary" type="button">Open Export Accounts</button>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+  </main>
+
+  <div id="confirm-backdrop" class="confirm-backdrop" hidden>
+    <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <h2 id="confirm-title" class="confirm-title">Delete account?</h2>
+      <div class="confirm-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"></path><path d="M8 6V4h8v2"></path>
+          <path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path>
+        </svg>
+      </div>
+      <p id="confirm-message" class="confirm-message"></p>
+      <p id="confirm-target" class="confirm-target"></p>
+      <p class="confirm-note">This removes the account from the app and clears its saved login session from this computer. This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="confirm-btn" type="button">Cancel</button>
+        <button id="confirm-delete" class="confirm-btn confirm-danger" type="button">Delete account</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="edit-backdrop" class="confirm-backdrop" hidden>
+    <div class="confirm-dialog edit-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-title" aria-describedby="edit-email">
+      <div class="edit-head">
+        <div class="confirm-icon edit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+        </div>
+        <div class="edit-head-copy">
+          <h2 id="edit-title" class="confirm-title">Edit account</h2>
+          <p id="edit-email" class="edit-email"></p>
+        </div>
+      </div>
+
+      <div class="edit-tools">
+        <button id="edit-copy-email" class="add-link" type="button">Copy email</button>
+        <button id="edit-copy-password" class="add-link" type="button">Copy password</button>
+      </div>
+
+      <label class="add-field edit-field">
+        <span class="add-label">Private note</span>
+        <input id="edit-note" class="add-input" type="text" maxlength="300" placeholder="e.g. purpose, recovery hint, alias owner…" autocomplete="off" spellcheck="false">
+        <span class="edit-hint">Search also looks inside notes. Notes stay only on this computer.</span>
+      </label>
+
+      <label class="add-field edit-field">
+        <span class="add-label">Password</span>
+        <span class="add-password-wrap">
+          <input id="edit-password" class="add-input" type="password" placeholder="Account password" autocomplete="off" spellcheck="false">
+          <button id="toggle-edit-password" class="add-reveal" type="button" aria-label="Show password">Show</button>
+        </span>
+      </label>
+
+      <p id="edit-error" class="add-error" role="alert" hidden></p>
+      <p id="edit-success" class="add-success" role="status" hidden></p>
+
+      <div class="confirm-actions">
+        <button id="edit-cancel" class="confirm-btn" type="button">Cancel</button>
+        <button id="edit-save" class="confirm-btn confirm-primary" type="button">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lock-screen" class="lock-screen" hidden>
+    <div class="lock-card">
+      <div class="lock-mark" aria-hidden="true">
+        <svg viewBox="0 0 926 919" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M49.4943 449.587C46.258 680.76 234.196 869.202 466.442 869.202C565.472 869.202 656.44 834.934 727.991 777.725" stroke-width="97.9818" stroke-miterlimit="10" stroke="url(#amm-lock-fade)"></path>
+          <path d="M456.032 0.0468943C714.534 -3.63786 925.279 210.3 925.279 474.824V478.628L925.277 478.838C923.628 681.651 684.329 780.967 545.046 638.02L462.608 553.414L307.474 712.629L238.255 641.589L376.215 499.999L195.886 423.321L233.355 330.506L413.605 407.15V206.808H511.496V407.176L691.806 330.506L729.275 423.321L548.985 499.982L614.266 566.98C692.572 647.346 826.32 591.114 827.388 478.189V474.838C827.388 266.283 661.243 97.5974 457.391 100.503C261.062 103.301 100.608 267.976 97.8815 469.47L0 468.075C3.462 212.187 206.703 3.59996 456.032 0.0468943Z" fill="#0DF189"></path>
+          <defs>
+            <linearGradient id="amm-lock-fade" x1="67.0461" y1="798.555" x2="683.065" y2="783.862" gradientUnits="userSpaceOnUse">
+              <stop offset="0.0373274" stop-color="#0DF189"></stop>
+              <stop offset="1" stop-color="#0DF189" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="lock-kicker"><span class="add-kicker-dot" aria-hidden="true"></span>Locked</span>
+      <h1 class="lock-title">Atomic Mail Manager is locked</h1>
+      <p class="lock-lead">Enter your master password to unlock your accounts and mailboxes.</p>
+      <form id="unlock-form" class="lock-form" novalidate>
+        <label class="add-field">
+          <span class="add-label">Master password</span>
+          <span class="add-password-wrap">
+            <input id="unlock-password" class="add-input" type="password" placeholder="Enter master password" autocomplete="current-password" required>
+            <button id="toggle-unlock-password" class="add-reveal" type="button" aria-label="Show password">Show</button>
+          </span>
+        </label>
+        <p id="unlock-error" class="add-error" role="alert" hidden></p>
+        <button id="unlock-submit" class="add-primary lock-submit" type="submit">
+          <svg class="add-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          <span class="add-btn-label">Unlock app</span>
+        </button>
+      </form>
+      <p class="lock-note">Nothing is shown or logged in while the app is locked.</p>
+    </div>
+  </div>
+
+  <div id="app-intro" class="app-intro" aria-hidden="true">
+    <div class="app-intro-inner">
+      <div class="app-intro-mark">
+        <svg viewBox="0 0 926 919" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="app-intro-ring" d="M49.4943 449.587C46.258 680.76 234.196 869.202 466.442 869.202C565.472 869.202 656.44 834.934 727.991 777.725" stroke-width="97.9818" stroke-miterlimit="10" stroke="url(#amm-intro-fade)"></path>
+          <path class="app-intro-star" d="M456.032 0.0468943C714.534 -3.63786 925.279 210.3 925.279 474.824V478.628L925.277 478.838C923.628 681.651 684.329 780.967 545.046 638.02L462.608 553.414L307.474 712.629L238.255 641.589L376.215 499.999L195.886 423.321L233.355 330.506L413.605 407.15V206.808H511.496V407.176L691.806 330.506L729.275 423.321L548.985 499.982L614.266 566.98C692.572 647.346 826.32 591.114 827.388 478.189V474.838C827.388 266.283 661.243 97.5974 457.391 100.503C261.062 103.301 100.608 267.976 97.8815 469.47L0 468.075C3.462 212.187 206.703 3.59996 456.032 0.0468943Z" fill="#0DF189"></path>
+          <defs>
+            <linearGradient id="amm-intro-fade" x1="67.0461" y1="798.555" x2="683.065" y2="783.862" gradientUnits="userSpaceOnUse">
+              <stop offset="0.0373274" stop-color="#0DF189"></stop>
+              <stop offset="1" stop-color="#0DF189" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="app-intro-name">Atomic Mail <span>Manager</span></div>
+      <div class="app-intro-sub">Multi-account inbox</div>
+      <div class="app-intro-bar"><span></span></div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>

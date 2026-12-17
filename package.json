@@ -1,0 +1,178 @@
+{
+  "description": "Multiple Atomic Mail accounts in one app — each account stays logged in separately",
+  "homepage": "https://github.com/SAZZAD-404/atomic-mail-manager",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.0"
+  },
+  "main": "main.js",
+  "name": "atomic-mail-manager",
+  "scripts": {
+    "start": "node launch.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "version": "1.0.0",
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "productName": "Atomic Mail Manager",
+  "author": {
+    "name": "Atomic Mail Manager contributors",
+    "email": "124683129+SAZZAD-404@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "build": {
+    "appId": "com.atomicmail.manager",
+    "productName": "Atomic Mail Manager",
+    "copyright": "Copyright © 2025 Atomic Mail Manager",
+    "asar": true,
+    "artifactName": "Atomic-Mail-Manager-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "preload.js",
+      "main.js",
+      "SKILL.md",
+      "package.json",
+      "assets/**/*"
+    ],
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "pkg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true,
+      "minimumSystemVersion": "10.15",
+      "extendInfo": {
+        "CFBundleDisplayName": "Atomic Mail Manager",
+        "CFBundleName": "Atomic Mail Manager",
+        "LSApplicationCategoryType": "public.app-category.productivity"
+      },
+      "notarize": false
+    },
+    "dmg": {
+      "title": "Atomic Mail Manager ${version}",
+      "icon": "assets/icon.icns",
+      "background": "dmg-background.png",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 150,
+          "y": 185,
+          "type": "file"
+        },
+        {
+          "x": 390,
+          "y": 185,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Atomic-Mail-Manager-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Atomic Mail Manager",
+      "uninstallDisplayName": "Atomic Mail Manager",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Atomic-Mail-Manager-Setup-${version}-${arch}.${ext}",
+      "selectPerMachineByDefault": false,
+      "allowElevation": true,
+      "menuCategory": false,
+      "runAfterFinish": true,
+      "license": "license.txt",
+      "installerSidebar": "installerSidebar.bmp",
+      "uninstallerSidebar": "installerSidebar.bmp",
+      "installerHeader": "installerHeader.bmp",
+      "multiLanguageInstaller": false,
+      "installerLanguages": [
+        "en_US"
+      ]
+    },
+    "linux": {
+      "icon": "build/icons",
+      "category": "Network;Office;",
+      "executableName": "atomic-mail-manager",
+      "synopsis": "Multi-account inbox for Atomic Mail",
+      "description": "Manage multiple Atomic Mail accounts in one desktop app. Each account keeps its own persistent login session with background auto-login, notes and encrypted credentials.",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "syncDesktopName": true
+    },
+    "pkg": {
+      "installLocation": "/Applications",
+      "allowAnywhere": false,
+      "allowCurrentUserHome": false,
+      "allowRootDirectory": true,
+      "isRelocatable": false,
+      "mustClose": [
+        "com.atomicmail.manager"
+      ],
+      "welcome": "welcome.html",
+      "license": "license.txt",
+      "conclusion": "conclusion.html"
+    },
+    "deb": {
+      "compression": "gz"
+    }
+  },
+  "desktopName": "atomic-mail-manager.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SAZZAD-404/atomic-mail-manager.git"
+  }
+}
