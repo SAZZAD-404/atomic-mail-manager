@@ -29,7 +29,6 @@ logging in and out.
 - [Build installers](#build-installers)
 - [Project structure](#project-structure)
 - [FAQ](#faq)
-- [Keywords &amp; tags](#keywords--tags)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -216,24 +215,6 @@ certificates yet. See the installation notes above and
 **Can I build it for my own platform?**
 Yes — `npm run dist:mac`, `npm run dist:win` and `npm run dist:linux` build
 the installers from source with electron-builder.
-
-## Keywords &amp; tags
-
-**Atomic Mail Manager** is a free, open-source **multi-account Atomic Mail
-desktop client**, **Electron email manager** and **productivity app** for
-**macOS** (Intel &amp; Apple Silicon), **Windows 10/11** and **Ubuntu/Linux**.
-It is an alternative to logging in and out of multiple inboxes in a browser,
-with persistent inbox sessions, automatic background sign-in, private notes,
-App Lock and encrypted credentials. Download the **DMG**, **PKG** installer
-wizard, **NSIS EXE** setup, **Debian `.deb`** package or portable **AppImage**
-from the [latest release](https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest).
-
-`#AtomicMail` `#AtomicMailManager` `#EmailClient` `#EmailManager` `#InboxManager`
-`#MultiAccount` `#AccountManager` `#Electron` `#DesktopApp` `#JavaScript`
-`#CrossPlatform` `#macOS` `#AppleSilicon` `#Intel` `#Windows` `#Linux` `#Ubuntu`
-`#Debian` `#AppImage` `#DMG` `#PKG` `#NSIS` `#OpenSource` `#MITLicense`
-`#Security` `#AppLock` `#Privacy` `#LocalFirst` `#Productivity` `#ProductivityApp`
-`#EmailAutomation` `#MultiInbox` `#DesktopEmailClient`
 
 ## Contributing
 
