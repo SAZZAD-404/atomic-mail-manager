@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sazzad-404.github.io/atomic-mail-manager/sitemap.xml

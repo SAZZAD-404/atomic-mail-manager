@@ -6,6 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-6b7280?style=flat-square)](#download)
 [![Electron](https://img.shields.io/badge/Electron-33-47848f?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![Website](https://img.shields.io/badge/website-sazzad--404.github.io%2Fatomic--mail--manager-7c8cff?style=flat-square&logo=githubpages&logoColor=white)](https://sazzad-404.github.io/atomic-mail-manager/)
 [![GitHub stars](https://img.shields.io/github/stars/SAZZAD-404/atomic-mail-manager?style=flat-square)](https://github.com/SAZZAD-404/atomic-mail-manager/stargazers)
 
 Atomic Mail Manager is a free, open-source Electron desktop email manager that
@@ -28,6 +29,7 @@ logging in and out.
 - [Build installers](#build-installers)
 - [Project structure](#project-structure)
 - [FAQ](#faq)
+- [Keywords &amp; tags](#keywords--tags)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -67,7 +69,8 @@ logging in and out.
 
 ## Download
 
-Installers are attached to the [latest GitHub release](https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest).
+Installers are attached to the [latest GitHub release](https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest)
+and presented on the project website: **https://sazzad-404.github.io/atomic-mail-manager/**.
 All builds are free and open source under the [MIT License](LICENSE).
 
 | Platform | File | Format |
@@ -213,6 +216,24 @@ certificates yet. See the installation notes above and
 **Can I build it for my own platform?**
 Yes — `npm run dist:mac`, `npm run dist:win` and `npm run dist:linux` build
 the installers from source with electron-builder.
+
+## Keywords &amp; tags
+
+**Atomic Mail Manager** is a free, open-source **multi-account Atomic Mail
+desktop client**, **Electron email manager** and **productivity app** for
+**macOS** (Intel &amp; Apple Silicon), **Windows 10/11** and **Ubuntu/Linux**.
+It is an alternative to logging in and out of multiple inboxes in a browser,
+with persistent inbox sessions, automatic background sign-in, private notes,
+App Lock and encrypted credentials. Download the **DMG**, **PKG** installer
+wizard, **NSIS EXE** setup, **Debian `.deb`** package or portable **AppImage**
+from the [latest release](https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest).
+
+`#AtomicMail` `#AtomicMailManager` `#EmailClient` `#EmailManager` `#InboxManager`
+`#MultiAccount` `#AccountManager` `#Electron` `#DesktopApp` `#JavaScript`
+`#CrossPlatform` `#macOS` `#AppleSilicon` `#Intel` `#Windows` `#Linux` `#Ubuntu`
+`#Debian` `#AppImage` `#DMG` `#PKG` `#NSIS` `#OpenSource` `#MITLicense`
+`#Security` `#AppLock` `#Privacy` `#LocalFirst` `#Productivity` `#ProductivityApp`
+`#EmailAutomation` `#MultiInbox` `#DesktopEmailClient`
 
 ## Contributing
 

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Mail Manager — Free Open-Source Multi-Account Atomic Mail Desktop App</title>
+<meta name="description" content="Free open-source multi-account Atomic Mail desktop app for macOS, Windows &amp; Linux. Persistent inbox sessions, auto-login, notes, App Lock, encrypted passwords. MIT licensed Electron app.">
+<meta name="keywords" content="Atomic Mail Manager, Atomic Mail desktop app, multi-account email client, Atomic Mail client, Electron email manager, macOS email app, Windows email client, Linux email manager, Ubuntu AppImage, Debian package, open source email client, MIT license, app lock, encrypted passwords, Apple Silicon, Intel, DMG, PKG, NSIS, local-first, productivity, email manager, inbox manager">
+<meta name="author" content="Atomic Mail Manager contributors">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#08090a">
+<link rel="canonical" href="https://sazzad-404.github.io/atomic-mail-manager/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atomic Mail Manager">
+<meta property="og:title" content="Atomic Mail Manager — Multi-Account Atomic Mail Desktop App">
+<meta property="og:description" content="Free, open-source multi-account Atomic Mail email client for macOS, Windows and Linux. Persistent sessions, auto-login, App Lock and encrypted credentials.">
+<meta property="og:url" content="https://sazzad-404.github.io/atomic-mail-manager/">
+<meta property="og:image" content="https://sazzad-404.github.io/atomic-mail-manager/screenshots/settings-security.png">
+<meta property="og:image:alt" content="Atomic Mail Manager Settings, App Lock and credential protection">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Atomic Mail Manager — Open-Source Multi-Account Email Desktop App">
+<meta name="twitter:description" content="Manage multiple Atomic Mail accounts in one fast Electron desktop app for macOS, Windows and Linux. Free and MIT licensed.">
+<meta name="twitter:image" content="https://sazzad-404.github.io/atomic-mail-manager/screenshots/settings-security.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Atomic Mail Manager",
+  "alternateName": "Atomic Mail Multi-Account Manager",
+  "description": "Free, open-source multi-account Atomic Mail desktop app for macOS, Windows and Linux with persistent inbox sessions, background auto-login, notes, App Lock and encrypted credentials.",
+  "applicationCategory": "ProductivityApplication",
+  "applicationSubCategory": "Email Client",
+  "operatingSystem": "macOS 10.15+, Windows 10/11, Ubuntu, Linux",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-17",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": "https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest",
+  "codeRepository": "https://github.com/SAZZAD-404/atomic-mail-manager",
+  "screenshot": "https://sazzad-404.github.io/atomic-mail-manager/screenshots/settings-security.png",
+  "author": { "@type": "Person", "name": "Sazzad Islam", "url": "https://github.com/SAZZAD-404" },
+  "keywords": "Atomic Mail Manager, Atomic Mail, multi-account email client, Electron desktop app, macOS, Apple Silicon, Windows, Linux, Ubuntu, AppImage, deb, open source, MIT license, app lock, encrypted credentials"
+}
+</script>
+<style>
+  :root { --bg:#08090a; --panel:#111316; --panel2:#16191d; --line:#252a31; --text:#f2f4f7; --muted:#98a2b3; --accent:#7c8cff; --green:#22c55e; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:radial-gradient(1100px 500px at 70% -10%, #1a2033 0%, var(--bg) 55%); color:var(--text); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.6; }
+  a { color:#aab4ff; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:18px; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:10px; }
+  nav { display:flex; flex-wrap:wrap; gap:18px; font-size:14px; color:var(--muted); }
+  nav a { color:var(--muted); }
+  nav a:hover { color:var(--text); }
+  .hero { padding:52px 0 34px; text-align:center; }
+  .eyebrow { display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#aab4ff; background:#151a2e; border:1px solid #2b3563; border-radius:999px; padding:6px 13px; margin-bottom:18px; }
+  h1 { font-size:clamp(34px, 6vw, 58px); line-height:1.08; margin:0 0 16px; letter-spacing:-.035em; }
+  h1 span { color:#aab4ff; }
+  .lead { max-width:760px; margin:0 auto 26px; color:#b8c0cc; font-size:clamp(16px, 2.2vw, 20px); }
+  .cta { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:12px; font-weight:650; font-size:15px; border:1px solid var(--line); color:var(--text); background:var(--panel2); }
+  .btn:hover { text-decoration:none; border-color:#3b4450; background:#1c2027; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#0b0d18; }
+  .btn.primary:hover { background:#91a0ff; }
+  .meta { margin-top:18px; color:var(--muted); font-size:13px; }
+  .badges { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px; }
+  .badge { font-size:12px; color:#c7d0dc; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:5px 10px; }
+  section { padding:44px 0; border-top:1px solid rgba(255,255,255,.06); }
+  h2 { font-size:clamp(24px, 3.4vw, 34px); margin:0 0 8px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); margin:0 0 24px; max-width:760px; }
+  .hero-shot { border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.45); background:var(--panel); }
+  .hero-shot img { display:block; width:100%; height:auto; }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; }
+  .shots img { display:block; width:100%; border-radius:14px; border:1px solid var(--line); }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .card { background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .card h3 { margin:0 0 8px; font-size:16px; }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  .card .ico { font-size:20px; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  th, td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); }
+  th { background:var(--panel2); color:#d6dde8; font-weight:650; }
+  tr:last-child td { border-bottom:0; }
+  .note { background:#111a14; border:1px solid #1f3a27; color:#b8e4c5; border-radius:12px; padding:14px 16px; font-size:14px; margin-top:18px; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:650; }
+  details p { color:var(--muted); margin:10px 0 0; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .tag { font-size:13px; color:#aab4ff; background:#111627; border:1px solid #253159; border-radius:999px; padding:5px 11px; }
+  footer { border-top:1px solid rgba(255,255,255,.06); padding:28px 0 40px; color:var(--muted); font-size:13px; }
+  footer a { color:#aab4ff; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } .shots { grid-template-columns:1fr; } nav { display:none; } header { justify-content:center; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="icon.png" alt="Atomic Mail Manager icon" width="36" height="36"> Atomic Mail Manager</a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/SAZZAD-404/atomic-mail-manager">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:0">
+      <div class="eyebrow">Free &amp; Open Source · MIT License</div>
+      <h1>Atomic Mail Manager — <span>multi-account Atomic Mail</span> desktop app</h1>
+      <p class="lead">Keep every Atomic Mail inbox signed in side by side in one fast, native Electron app for macOS, Windows and Linux. Separate persistent sessions, background auto-login, private notes, App Lock and encrypted credentials — all stored locally on your computer.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest">Download latest release</a>
+        <a class="btn" href="https://github.com/SAZZAD-404/atomic-mail-manager">View on GitHub</a>
+      </div>
+      <div class="badges">
+        <span class="badge">macOS Intel + Apple Silicon</span>
+        <span class="badge">Windows 10/11 x64</span>
+        <span class="badge">Ubuntu .deb + AppImage</span>
+        <span class="badge">Electron 33</span>
+        <span class="badge">Local-first · No telemetry</span>
+        <span class="badge">MIT License</span>
+      </div>
+      <p class="meta">Version 1.0.0 · Universal DMG &amp; PKG wizard · NSIS setup EXE · deb &amp; AppImage</p>
+    </section>
+
+    <section id="screenshots" style="border-top:0; padding-top:0">
+      <div class="hero-shot"><img src="screenshots/settings-security.png" alt="Atomic Mail Manager settings showing App Lock and encrypted credential protection" loading="lazy"></div>
+      <div class="shots">
+        <img src="screenshots/edit-account.png" alt="Atomic Mail Manager edit account dialog with private note and password" loading="lazy">
+        <img src="screenshots/lock-screen.png" alt="Atomic Mail Manager App Lock screen" loading="lazy">
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Everything you need to manage multiple Atomic Mail accounts</h2>
+      <p class="sub">A focused desktop email manager built for people who use many Atomic Mail inboxes every day.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📥</div><h3>Multi-account inboxes</h3><p>Each account runs in its own persistent Electron session partition and stays signed in between launches.</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>Background auto-login</h3><p>Accounts sign in two at a time in the background; click any queued account to load it immediately.</p></div>
+        <div class="card"><div class="ico">🔎</div><h3>Fast search &amp; notes</h3><p>Search by email, alias or private notes. Add account notes and edit saved passwords from the edit dialog.</p></div>
+        <div class="card"><div class="ico">🔐</div><h3>App Lock</h3><p>Protect the app with a master password hashed with scrypt. Lock on startup and optional inactivity auto-lock.</p></div>
+        <div class="card"><div class="ico">🛡️</div><h3>Encrypted credentials</h3><p>Saved account passwords are encrypted at rest with macOS Keychain, Windows DPAPI or Linux Secret Service via safeStorage.</p></div>
+        <div class="card"><div class="ico">💻</div><h3>Native installers</h3><p>Drag-to-Applications DMG, step-by-step PKG wizard, assisted Windows NSIS setup and Ubuntu deb/AppImage packages.</p></div>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>Download Atomic Mail Manager</h2>
+      <p class="sub">Free installers for every major desktop platform. All files are attached to the latest GitHub release.</p>
+      <table>
+        <thead><tr><th>Platform</th><th>Installer</th><th>Format</th></tr></thead>
+        <tbody>
+          <tr><td>macOS (Intel + Apple Silicon)</td><td><a href="https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest/download/Atomic-Mail-Manager-1.0.0-mac-universal.dmg">Atomic-Mail-Manager-1.0.0-mac-universal.dmg</a></td><td>DMG — drag to Applications</td></tr>
+          <tr><td>macOS (Intel + Apple Silicon)</td><td><a href="https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest/download/Atomic-Mail-Manager-1.0.0-mac-universal.pkg">Atomic-Mail-Manager-1.0.0-mac-universal.pkg</a></td><td>PKG — installer wizard</td></tr>
+          <tr><td>Windows 10/11 (x64)</td><td><a href="https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest/download/Atomic-Mail-Manager-Setup-1.0.0-x64.exe">Atomic-Mail-Manager-Setup-1.0.0-x64.exe</a></td><td>NSIS assisted setup</td></tr>
+          <tr><td>Ubuntu / Debian (x64)</td><td><a href="https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest/download/Atomic-Mail-Manager-1.0.0-linux-amd64.deb">Atomic-Mail-Manager-1.0.0-linux-amd64.deb</a></td><td>Debian package</td></tr>
+          <tr><td>Linux (x64)</td><td><a href="https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest/download/Atomic-Mail-Manager-1.0.0-linux-x86_64.AppImage">Atomic-Mail-Manager-1.0.0-linux-x86_64.AppImage</a></td><td>Portable AppImage</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Prebuilt installers are unsigned / ad-hoc signed. On another Mac use right-click → Open if Gatekeeper blocks it; on Windows choose More info → Run anyway if SmartScreen appears. SHA-256 checksums are in SHA256SUMS.txt on the release page.</div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <details open><summary>Is Atomic Mail Manager free and open source?</summary><p>Yes. Atomic Mail Manager is released under the MIT License. You can use, inspect, modify and distribute it for free.</p></details>
+      <details><summary>Does it work on Apple Silicon and Intel Macs?</summary><p>Yes. The macOS DMG and PKG are universal binaries containing both arm64 and x86_64 slices for macOS 10.15+.</p></details>
+      <details><summary>How are my Atomic Mail passwords stored?</summary><p>Passwords are encrypted with Electron safeStorage using your operating system credential store (macOS Keychain, Windows DPAPI, Linux Secret Service) and stay on your computer. No backend server or telemetry is included.</p></details>
+      <details><summary>How many accounts can I manage?</summary><p>There is no fixed limit. Each account keeps its own persistent session and auto-login runs two accounts at a time so the app stays responsive.</p></details>
+      <details><summary>Where can I download the Windows EXE, macOS DMG/PKG or Ubuntu packages?</summary><p>All installers (DMG, PKG, NSIS EXE, deb, AppImage) and SHA-256 checksums are on the GitHub Releases page linked above.</p></details>
+    </section>
+
+    <section id="keywords">
+      <h2>Keywords &amp; tags</h2>
+      <p class="sub">Atomic Mail Manager is an open-source multi-account Atomic Mail desktop client, Electron email manager, inbox manager and productivity app for macOS, Windows and Linux.</p>
+      <div class="tags">
+        <span class="tag">#AtomicMail</span><span class="tag">#AtomicMailManager</span><span class="tag">#EmailClient</span>
+        <span class="tag">#MultiAccount</span><span class="tag">#EmailManager</span><span class="tag">#InboxManager</span>
+        <span class="tag">#Electron</span><span class="tag">#DesktopApp</span><span class="tag">#JavaScript</span>
+        <span class="tag">#macOS</span><span class="tag">#AppleSilicon</span><span class="tag">#Intel</span>
+        <span class="tag">#Windows</span><span class="tag">#Linux</span><span class="tag">#Ubuntu</span>
+        <span class="tag">#AppImage</span><span class="tag">#Debian</span><span class="tag">#DMG</span><span class="tag">#PKG</span><span class="tag">#NSIS</span>
+        <span class="tag">#OpenSource</span><span class="tag">#MITLicense</span><span class="tag">#Security</span><span class="tag">#AppLock</span>
+        <span class="tag">#Privacy</span><span class="tag">#LocalFirst</span><span class="tag">#Productivity</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Atomic Mail Manager</strong> · <a href="https://github.com/SAZZAD-404/atomic-mail-manager">GitHub repository</a> · <a href="https://github.com/SAZZAD-404/atomic-mail-manager/releases/latest">Releases</a> · <a href="https://github.com/SAZZAD-404/atomic-mail-manager/blob/main/LICENSE">MIT License</a></p>
+    <p>Not affiliated with or endorsed by Atomic Mail. "Atomic Mail" and its logo are trademarks of their respective owner and are used here for identification only.</p>
+  </footer>
+</div>
+</body>
+</html>
